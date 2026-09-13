@@ -1,0 +1,17 @@
+{
+  "extends": "expo/tsconfig.base",
+  "compilerOptions": {
+    "strict": true,
+    "paths": {
+      "@vaneck/db": ["../../packages/db/src"],
+      "@vaneck/nlu": ["../../packages/nlu/src"],
+      "@vaneck/task-engine": ["../../packages/task-engine/src"],
+      "@vaneck/native-a11y": ["../../packages/native-a11y/src"],
+      "@vaneck/voice": ["../../packages/voice/src"],
+      "@vaneck/llm": ["../../packages/llm/src"],
+      "@vaneck/workflow-packs": ["../../packages/workflow-packs/src"],
+      "@vaneck/remote-config": ["../../packages/remote-config/src"]
+    }
+  },
+  "include": ["**/*.ts", "**/*.tsx"]
+}

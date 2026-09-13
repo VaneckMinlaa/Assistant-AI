@@ -1,0 +1,6 @@
+{
+  "platforms": ["android"],
+  "android": {
+    "modules": ["com.vaneck.a11y.VaneckA11yModule"]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "@vaneck/llm",
+  "version": "0.2.0",
+  "private": true,
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test src/**/*.test.ts"
+  },
+  "dependencies": {
+    "@vaneck/nlu": "*"
+  },
+  "devDependencies": {
+    "tsx": "^4.20.3",
+    "typescript": "~5.9.2"
+  }
+}

@@ -1,0 +1,15 @@
+const fs = require('fs');
+const t = fs.readFileSync(process.env.TEMP + '/vaneck-live.bundle.js', 'utf8');
+const marker = '@clerk/clerk-js/dist/clerk.native.js';
+const i = t.indexOf(marker);
+console.log('marker', i);
+const start = t.lastIndexOf('__d(function', i);
+const body = t.slice(start, i);
+console.log('module prefix size', body.length);
+console.log('--- prefix head ---');
+console.log(body.slice(0, 1000));
+console.log('---');
+console.log('has slicedToArray', body.includes('slicedToArray'));
+console.log('has asyncToGenerator', body.includes('asyncToGenerator'));
+console.log('has webpack bang function', body.includes('!function'));
+console.log('has _interop', body.includes('_interop'));

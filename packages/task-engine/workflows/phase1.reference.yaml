@@ -1,0 +1,29 @@
+# Workflows Phase 1 (référence YAML)
+
+Les workflows runtime sont définis en TypeScript dans `@vaneck/task-engine`. Cette référence YAML documente le format cible.
+
+```yaml
+id: wf-ussd-mm
+name: Mobile Money USSD
+intent: ussd_mobile_money
+critical: true
+steps:
+  - action: confirm
+    critical: true
+    params:
+      summary: "Transaction Mobile Money : {{amount}} FCFA vers {{beneficiary}}"
+  - action: ussd
+    params:
+      code: "{{ussd}}"
+```
+
+```yaml
+id: wf-open-app
+name: Ouvrir une application
+intent: open_app
+critical: false
+steps:
+  - action: launch
+    params:
+      packageName: "{{packageName}}"
+```
