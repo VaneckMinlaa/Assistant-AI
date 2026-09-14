@@ -1,85 +1,110 @@
-# V.A.N.E.C.K.
+# V.A.N.E.C.K. — Assistant IA Mobile (Mono-repo)
 
-**V**irtual **A**ssistant **N**euronal d’**E**ntraide et de **C**onnaissances **K**amerounaises
+V.A.N.E.C.K. (Virtual Assistant Neuronal d’Entraide et de Connaissances Kamerounaises) est un agent IA mobile autonome construit avec React Native (Expo). Il comprend la voix et le texte, exécute des actions sur le téléphone via un service d’accessibilité et peut appeler des APIs LLM externes.
 
-Agent IA Android autonome (React Native / Expo) qui comprend la voix ou le texte et agit sur le téléphone via le service d’accessibilité.
+---
 
-## Structure
+## Objectifs
 
-```
-apps/mobile/           # Application Expo (React Native) — UI
-packages/*             # Logique agent TypeScript (NLU, LLM, voice, task-engine…)
-packages/native-a11y/  # Module Kotlin AccessibilityService
-docs/decisions/        # Architecture Decision Records
-docs/specs/            # Modèle de données, Play Store, privacy
-```
+- Offrir un assistant conversationnel local capable d’exécuter des actions (accessibilité Android), fournir des réponses, et se connecter à des LLMs pour améliorer les interactions.
+- Privilegier l’exécution côté client (pas de backend obligatoire) tout en permettant des intégrations cloud.
 
-**Pas de backend Python dans ce dépôt.** L’« agent » tourne sur le téléphone (packages TS) et appelle éventuellement des APIs cloud (Mistral / Groq) via `EXPO_PUBLIC_*`.
+---
 
-## Démarrage
+## Stack
+
+- Framework mobile : Expo / React Native
+- Langage : TypeScript / JavaScript
+- Modules natifs : AccessibilityService (Kotlin) pour Android
+- Intégrations LLM : Mistral / Groq / OpenAI (optionnel via variables d’environnement)
+
+---
+
+## Prérequis
+
+- Node.js 18+
+- Yarn / npm
+- Expo CLI
+- Android Studio (si vous testez l’AccessibilityService natif)
+
+---
+
+## Installation et démarrage
+
+1. Installer les dépendances :
 
 ```bash
 npm install
+# ou
+pnpm install
 ```
 
-### Expo Go — téléphone **et** émulateur
+2. Lancer Expo (Metro) :
 
 ```bash
-# 1) (optionnel) lancer l’AVD Pixel_10_Pro_XL
-npm run emulator
-
-# 2) Metro + QR LAN (physique) + adb reverse (émulateur)
-npm run start:go
+npm run start
+# ou
+pnpm start
 ```
 
-- **Téléphone physique** : même Wi‑Fi que le PC, Expo Go **SDK 57**, scanner le QR.
-- **Émulateur** : s’ouvre automatiquement via `exp://127.0.0.1:8081` (adb reverse).
+3. Sur téléphone physique : scanner le QR dans Expo Go (même réseau Wi‑Fi). Pour l’accès aux modules natifs (AccessibilityService), vous devez construire un dev client / build local.
 
-Android (dev client requis pour le module natif a11y) :
+---
 
-```bash
-npm run android --workspace=mobile
-```
+## Configuration des clés LLM (optionnel)
 
-## Conversation libre (référence mondiale)
+Dans `apps/mobile/.env` ou `apps/mobile/.env.local` :
 
-Sans clé API, V.A.N.E.C.K. exécute les actions téléphone (règles) et a un dialogue minimal.
-Avec une clé **Mistral** (ou Groq / OpenAI), elle converse comme un humain : blagues, réconfort, recherches, code, culture mondiale.
-
-Dans `apps/mobile/.env.local` :
-
-```bash
+```env
 EXPO_PUBLIC_VANACK_LLM_API_KEY=ta_cle_mistral
 EXPO_PUBLIC_VANACK_LLM_BASE_URL=https://api.mistral.ai/v1
 EXPO_PUBLIC_VANACK_LLM_MODEL=mistral-medium-2508
 ```
 
-Puis redémarre Metro (`npm run start:go`). Clé : https://console.mistral.ai/
+Redémarrer Metro après modification.
 
-### Auth Google (Clerk) — optionnel
+---
 
-Par défaut **désactivée** (`EXPO_PUBLIC_CLERK_ENABLED=0`) pour éviter un crash Hermes dans Expo Go.
+## Modules importants
 
-Pour l’activer :
+- `apps/mobile/` : application Expo (UI)
+- `packages/` : logique agent (NLU, engine, voix)
+- `packages/native-a11y/` : module Kotlin AccessibilityService
+- `docs/` : ADRs, spécifications, checklist Play
 
-```bash
-EXPO_PUBLIC_CLERK_ENABLED=1
-EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY=pk_live_…
-```
+---
 
-Puis redémarre Metro. Expo Go **SDK 57** requis.
+## Développement natif (Android) — AccessibilityService
 
-### Voix (Voxtral)
+Pour tester le service natif :
 
-Avec la même clé Mistral :
-- **STT** (micro) → `voxtral-mini-latest`
-- **TTS** (réponses parlées) → `voxtral-mini-tts-2603` + voix `fr_marie_neutral`
+1. Builder un dev client ou un build local (Expo prebuild ou EAS) incluant le module natif.
+2. Installer l’APK sur l’appareil.
+3. Activer le service d’accessibilité dans les paramètres Android.
 
-MIC → parle → STOP → transcription cloud → réponse (texte + voix).
-Sans clé : démo locale / `expo-speech`.
+---
 
-## Documentation
+## Tests
 
-- [ADRs](docs/decisions/)
-- [Modèle de données](docs/specs/data-model.md)
-- [Checklist Play Accessibility](docs/specs/play-accessibility-checklist.md)
+- Tests unitaires : `npm test` ou configuration Jest selon packages
+- E2E : config spécifique si nécessaire (detox / Appium)
+
+---
+
+## Contribution
+
+1. Fork → branche feature/...
+2. Respecter les linters et pré-commit hooks
+3. Documenter les ADRs dans `docs/decisions`
+
+---
+
+## Licence
+
+Ajoutez un fichier `LICENSE` si vous souhaitez préciser la licence (MIT, Apache‑2.0…).
+
+---
+
+## Contact
+
+Ouvre une issue pour toute question ou demande d’aide.
